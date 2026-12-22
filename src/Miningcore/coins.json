@@ -1,109 +1,18 @@
 {
-  "bitcoin": {
-    "name": "Bitcoin",
-    "canonicalName": "Bitcoin",
-    "symbol": "BTC",
+  "pudimcoin": {
+    "name": "Pudimcoin",
+    "canonicalName": "Pudimcoin",
+    "symbol": "PUDIM",
     "family": "bitcoin",
     "payoutDecimalPlaces": 8,
-    "website": "https://www.bitcoin.org/",
-    "market": "https://coinmarketcap.com/currencies/bitcoin/",
-    "twitter": "https://twitter.com/bitcoin",
-    "telegram": "",
-    "discord": "",
-    "coinbaseHasher": {
-      "hash": "sha256d"
-    },
-    "headerHasher": {
-      "hash": "sha256d"
-    },
-    "blockHasher": {
-      "hash": "reverse",
-      "args": [
-        {
-          "hash": "sha256d"
-        }
-      ]
-    },
-    "coinbaseIgnoreAuxFlags": true,
-    "explorerBlockLink": "https://www.blockchain.com/btc/block/$hash$",
-    "explorerTxLink": "https://www.blockchain.com/btc/tx/{0}",
-    "explorerAccountLink": "https://www.blockchain.com/btc/address/{0}"
-  },
-  "bitcoin-cash": {
-    "name": "Bitcoin Cash",
-    "canonicalName": "Bitcoin-Cash",
-    "symbol": "BCH",
-    "family": "bitcoin",
-    "payoutDecimalPlaces": 8,
-    "website": "",
-    "market": "",
+    "bechPrefix": "pudim",
+    "coinbaseMinConfirmations": 50,
+    "website": "https://pudimcoin.com/",
+    "github": "https://github.com/pudimcoin/pudimcoin",
     "twitter": "",
     "telegram": "",
     "discord": "",
-    "coinbaseHasher": {
-      "hash": "sha256d"
-    },
-    "headerHasher": {
-      "hash": "sha256d"
-    },
-    "blockHasher": {
-      "hash": "reverse",
-      "args": [
-        {
-          "hash": "sha256d"
-        }
-      ]
-    },
-    "explorerBlockLink": "https://bchblockexplorer.com/block/$height$",
-    "explorerTxLink": "https://bchblockexplorer.com/tx/{0}",
-    "explorerAccountLink": "https://bchblockexplorer.com/address/{0}"
-  },
-  "dogecoin": {
-    "name": "Dogecoin",
-    "canonicalName": "Dogecoin",
-    "symbol": "DOGE",
-    "family": "bitcoin",
-    "payoutDecimalPlaces": 8,
-    "website": "http://dogecoin.com/",
-    "market": "https://coinmarketcap.com/currencies/dogecoin",
-    "twitter": "https://twitter.com/dogecoin",
-    "telegram": "",
-    "discord": "",
-    "coinbaseHasher": {
-      "hash": "sha256d"
-    },
-    "headerHasher": {
-      "hash": "scrypt",
-      "args": [
-        1024,
-        1
-      ]
-    },
-    "blockHasher": {
-      "hash": "reverse",
-      "args": [
-        {
-          "hash": "sha256d"
-        }
-      ]
-    },
-    "shareMultiplier": 65536,
-    "coinbaseMinConfirmations": 251,
-    "explorerBlockLink": "https://dogechain.info/block/$height$",
-    "explorerTxLink": "https://dogechain.info/tx/{0}",
-    "explorerAccountLink": "https://dogechain.info/address/{0}"
-  },
-  "litecoin": {
-    "name": "Litecoin",
-    "canonicalName": "Litecoin",
-    "symbol": "LTC",
-    "family": "bitcoin",
-    "payoutDecimalPlaces": 8,
-    "website": "https://litecoin.org/",
-    "market": "https://coinmarketcap.com/currencies/litecoin",
-    "twitter": "https://twitter.com/litecoin",
-    "telegram": "",
-    "discord": "",
+    "market": "",
     "coinbaseHasher": {
       "hash": "sha256d"
     },
@@ -134,78 +43,6 @@
         }
       ]
     },
-    "shareMultiplier": 65536,
-    "explorerBlockLink": "https://chainz.cryptoid.info/ltc/block.dws?$height$.htm",
-    "explorerTxLink": "https://chainz.cryptoid.info/ltc/tx.dws?{0}.htm",
-    "explorerAccountLink": "https://chainz.cryptoid.info/ltc/address.dws?{0}.htm"
-  },
-  "bitweb": {
-    "name": "Bitweb",
-    "symbol": "BTE",
-    "family": "bitcoin",
-    "payoutDecimalPlaces": 8,
-    "website": "https://bitwebcore.net/",
-    "github": "https://github.com/bitweb-project/bitweb",
-    "twitter": "https://x.com/Bitweb_Project",
-    "market": "https://coinpaprika.com/coin/bte-bitweb/",
-    "discord": "https://discord.gg/uC6wEVu6FR",
-    "telegram": "https://t.me/bitweb_en",
-    "coinbaseHasher": {
-      "hash": "sha256d"
-    },
-    "headerHasher": {
-      "hash": "argon2id1024"
-    },
-    "blockHasher": {
-      "hash": "reverse",
-      "args": [
-        {
-          "hash": "sha256d"
-        }
-      ]
-    },
-    "shareMultiplier": 65536,
-    "coinbaseMinConfirmations": 102,
-    "explorerBlockLink": "https://explorer.bitwebcore.net/block/$height$",
-    "explorerTxLink": "https://explorer.bitwebcore.net/tx/{0}",
-    "explorerAccountLink": "https://explorer.bitwebcore.net/address/{0}",
-    "extendedMaturity": {
-      "startHeight": 60000,
-      "periodLength": 9300
-    }
-  },
-  "dpowcoin": {
-    "name": "Dpowcoin",
-    "symbol": "DPC",
-    "family": "bitcoin",
-    "payoutDecimalPlaces": 8,
-    "website": "https://dpowcore.org/",
-    "github": "https://github.com/dpowcore-project/dpowcoin",
-    "twitter": "https://twitter.com/dpowcoin",
-    "market": "https://coinpaprika.com/coin/dpc-dpowcoin/",
-    "discord": "https://discord.gg/b9zkzAgUpH",
-    "telegram": "https://t.me/dpowcoin",
-    "coinbaseHasher": {
-      "hash": "sha256d"
-    },
-    "headerHasher": {
-      "hash": "dpowcoin",
-      "args": [
-        4
-      ]
-    },
-    "blockHasher": {
-      "hash": "reverse",
-      "args": [
-        {
-          "hash": "sha256d"
-        }
-      ]
-    },
-    "shareMultiplier": 65536,
-    "coinbaseMinConfirmations": 102,
-    "explorerBlockLink": "https://explorer.dpowcore.org/block/$height$",
-    "explorerTxLink": "https://explorer.dpowcore.org/tx/{0}",
-    "explorerAccountLink": "https://explorer.dpowcore.org/address/{0}"
+    "shareMultiplier": 65536
   }
 }

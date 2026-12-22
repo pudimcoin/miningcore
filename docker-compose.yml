@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-miningcore}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-miningcore}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./src/Miningcore/Persistence/Postgres/Scripts/createdb.sql:/docker-entrypoint-initdb.d/01-createdb.sql:ro
+      - ./docker/init-pudim-partition.sql:/docker-entrypoint-initdb.d/02-pudim-partition.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-miningcore} -d ${POSTGRES_DB:-miningcore}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  miningcore:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+      - "3008:3008"
+      - "3032:3032"
+      - "3256:3256"
+    volumes:
+      - ./config.json:/app/config.json:ro
+
+volumes:
+  pgdata:

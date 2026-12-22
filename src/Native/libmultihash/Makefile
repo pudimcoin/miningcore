@@ -132,7 +132,10 @@ endif
 
 # ---------- Argon2 ARM NEON ----------------------------------------------
 
-ifeq ($(filter aarch64 arm,$(ARCH)),$(ARCH))
+ifeq ($(ARCH),aarch64)
+argon2bitweb/argon2_opt_neon.o: argon2bitweb/argon2_opt_neon.cpp
+	$(CXX) $(CXXFLAGS) -DENABLE_ARGON2_NEON -c -o $@ $<
+else ifeq ($(ARCH),arm)
 argon2bitweb/argon2_opt_neon.o: argon2bitweb/argon2_opt_neon.cpp
 	$(CXX) $(CXXFLAGS) -mfpu=neon -DENABLE_ARGON2_NEON -c -o $@ $<
 endif

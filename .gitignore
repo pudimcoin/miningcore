@@ -212,3 +212,7 @@ fabric.properties
 /*/*/*/*/*/*/*/*/*.o
 /*/*/*/*/*/*/*/*/*/*.o
 /*/*/*/*/*/*/*/*/*/*.o
+
+# Local deployment config & secrets
+config.json
+.env

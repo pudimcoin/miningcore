@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS shares_pudim1 PARTITION OF shares FOR VALUES IN ('pudim1');

@@ -60,7 +60,7 @@ public abstract class BitcoinJobManagerBase<TJob> : JobManagerBase<TJob>
         {
             new
             {
-                rules = new[] {"segwit"},
+                rules = new[] {"segwit", "mweb"},
             }
         };
     }
