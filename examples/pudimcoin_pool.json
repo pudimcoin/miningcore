@@ -69,6 +69,8 @@
             "enabled": true,
             "coin": "pudimcoin",
             "address": "REPLACE_WITH_DEDICATED_CLEAN_POOL_ADDRESS",
+            "addressType": "BechSegwit",
+            "bechPrefix": "pudim",
             "rewardRecipients": [],
             "blockRefreshInterval": 1000,
             "jobRebroadcastTimeout": 10,
