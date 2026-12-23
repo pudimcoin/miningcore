@@ -123,7 +123,10 @@
             "paymentProcessing": {
                 "enabled": true,
                 "minimumPayment": 1,
-                "payoutScheme": "PROP"
+                "payoutScheme": "PROP",
+                "extra": {
+                    "minersPayTxFees": true
+                }
             }
         }
     ]
